@@ -36,6 +36,21 @@
       "deviation_pct": 39.5,
       "can_be_quoted": false,
       "note": "「3 万」无官方分项，口径不成立"
+    },
+    {
+      "id": "starlink-users-10m-mid2026",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-06",
+      "source_date_precision": "month",
+      "source_date_note": "来源为中国新闻周刊 2026-06 报道，该报只给月份未给具体日；按月可引",
+      "value": 1000,
+      "unit": "万 (Starlink 用户数)",
+      "reconciled": false,
+      "derivation": "两来源：600 万（SpaceX 2025-07）与 1000 万（中国新闻周刊 2026-06），时点相隔 11 个月，属时间演化不算冲突（J4 时间序列豁免）",
+      "can_be_quoted": false,
+      "note": "brief 主张「2026 年中 >1000 万」无同源同期证据，保留 E1 待核标记。两个数字是同一指标的两个时点测量：不是 from/to 对照，也不是区间，不得写成「从 600 万增至 1000 万」这类变化量结论"
     }
-  ]
+  ],
+  "unregistered_note": "既有三条 claim 均未写 source_date。其中 media-40k 与 media-53k 是时效敏感的媒体口径数字——星座总量逐月变化，同一句「4 万+」在不同月份可靠性不同，缺日期就无法判断是否已过时；建议作者补来源时点，此处不代为编造日期。另：docs/审计方法.md 的 J2/J4 与 external/PREREGISTRATION.md 的 E-J1 是冻结判据，判据不是结果，不登记为 claim。"
 }
