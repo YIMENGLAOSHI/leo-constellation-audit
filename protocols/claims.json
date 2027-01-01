@@ -1,12 +1,13 @@
 {
   "repo": "leo-constellation-audit",
-  "protocols_version": "v0.4.2",
+  "protocols_version": "v0.4.14",
   "note": "全部条目逐字取自 docs/RESULTS.md 第 16-20 行；未登记的量化表述对外不构成结论。",
   "claims": [
     {
       "id": "wanxing-total-38k",
       "kind": "quant_claim",
       "evidence": "docs/RESULTS.md",
+      "source_date_absent_reason": "docs/RESULTS.md 只在顶部写复核日期 2026-12-22，千帆 1.5 万 / GW 1.3 万 / 鸿鹄 1 万三个分项均未给来源时点，无法判断该合计对应哪个月份",
       "value": 38000,
       "unit": "satellites",
       "reconciled": true,
@@ -18,6 +19,7 @@
       "id": "media-40k",
       "kind": "quant_claim",
       "evidence": "docs/RESULTS.md",
+      "source_date_absent_reason": "docs/RESULTS.md 未给「4 万+」这条媒体口径的报道日期；星座总量逐月变化，同一句「4 万+」在不同月份可靠性不同，缺日期无法判断是否已过时",
       "value": 40000,
       "unit": "satellites",
       "reconciled": true,
@@ -30,6 +32,7 @@
       "id": "media-53k",
       "kind": "quant_claim",
       "evidence": "docs/RESULTS.md",
+      "source_date_absent_reason": "docs/RESULTS.md 未给「5.3 万」口径的报道日期；该口径本身已 UNRECONCILED 不得引用，日期缺失使其更不可追溯，不代编日期",
       "value": 53000,
       "unit": "satellites",
       "reconciled": false,
@@ -52,5 +55,5 @@
       "note": "brief 主张「2026 年中 >1000 万」无同源同期证据，保留 E1 待核标记。两个数字是同一指标的两个时点测量：不是 from/to 对照，也不是区间，不得写成「从 600 万增至 1000 万」这类变化量结论"
     }
   ],
-  "unregistered_note": "既有三条 claim 均未写 source_date。其中 media-40k 与 media-53k 是时效敏感的媒体口径数字——星座总量逐月变化，同一句「4 万+」在不同月份可靠性不同，缺日期就无法判断是否已过时；建议作者补来源时点，此处不代为编造日期。另：docs/审计方法.md 的 J2/J4 与 external/PREREGISTRATION.md 的 E-J1 是冻结判据，判据不是结果，不登记为 claim。"
+  "unregistered_note": "既有三条 claim 均无来源时点：media-40k 与 media-53k 是时效敏感的媒体口径数字，星座总量逐月变化，同一句「4 万+」在不同月份可靠性不同；wanxing-total-38k 是千帆/GW/鸿鹄三个分项之和，分项本身未给日期。v0.4.14 起三条均在 claim 级写 source_date_absent_reason 说明证据缺什么，不再只靠本段仓级说明；日期仍不代编，待作者补到具体时点后再改为 source_date。另：docs/审计方法.md 的 J2/J4 与 external/PREREGISTRATION.md 的 E-J1 是冻结判据，判据不是结果，不登记为 claim。"
 }
