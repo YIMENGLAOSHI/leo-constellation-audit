@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -12,20 +16,29 @@
 
 ## 扫描范围
 
-本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 7 条量化表述候选
-（Markdown 7 条，台账 0 条）。
+本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 16 条量化表述候选
+（Markdown 16 条，台账 0 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
 
 | 位置 | 来源 | 建议 kind | 信号 | 摘录 |
 |---|---|---|---|---|
-| `README.md:20` | Markdown | stat_test | pct | 「4 万+」口径 RECONCILED（+5.3%）可引用；**「5.3 万」口径 UNRECONCILED |
+| `README.md:19` | Markdown | stat_test | magnitude | - **「万星计划」= 3.8 万颗**（千帆 1.5 万 + GW 1.3 万 + 鸿鹄 1 万，逐条挂来源）。 |
+| `README.md:20` | Markdown | stat_test | pct,magnitude | 「4 万+」口径 RECONCILED（+5.3%）可引用；**「5.3 万」口径 UNRECONCILED |
 | `README.md:21` | Markdown | stat_test | pct | （+39.5%），不得引用**。 |
-| `docs/RESULTS.md:18` | Markdown | stat_test | pct | - 媒体口径「4 万+」→ **RECONCILED**（偏差 +5.3%，在 10% 阈内，可引用）； |
-| `docs/RESULTS.md:19` | Markdown | stat_test | pct | - 媒体口径「5.3 万」（3 万 + 1.3 万 + 1 万）→ **UNRECONCILED**（偏差 +39.5%）。 |
-| `docs/审计方法.md:12` | Markdown | stat_test | pct | \| J2 \| 总量主张 vs 分项之和偏差 >10% → UNRECONCILED \| PASS（5.3 万口径被抓） \| |
+| `README.md:22` | Markdown | stat_test | magnitude | - Starlink「2026 年中 >1000 万用户」待核（现有 600 万/1000 万两来源时点差 11 月）。 |
+| `docs/RESULTS.md:16` | Markdown | stat_test | magnitude | 1. **「万星计划」总量对账（立项书问题：5.3 万还是 4 万？）**： |
+| `docs/RESULTS.md:17` | Markdown | stat_test | magnitude | - 分项之和（千帆 1.5 万 + GW 1.3 万 + 鸿鹄 1 万）= **3.8 万颗**； |
+| `docs/RESULTS.md:18` | Markdown | stat_test | pct,magnitude | - 媒体口径「4 万+」→ **RECONCILED**（偏差 +5.3%，在 10% 阈内，可引用）； |
+| `docs/RESULTS.md:19` | Markdown | stat_test | pct,magnitude | - 媒体口径「5.3 万」（3 万 + 1.3 万 + 1 万）→ **UNRECONCILED**（偏差 +39.5%）。 |
+| `docs/RESULTS.md:20` | Markdown | stat_test | magnitude | 「3 万」找不到对应官方分项，**5.3 万口径不得引用**。 |
+| `docs/RESULTS.md:21` | Markdown | stat_test | magnitude | 2. **Starlink 用户数「2026 年中 >1000 万」待核**：现有两来源 600 万 |
+| `docs/RESULTS.md:22` | Markdown | stat_test | magnitude | （SpaceX 2025-07）与 1000 万（中国新闻周刊 2026-06）时点相隔 11 个月， |
+| `docs/审计方法.md:12` | Markdown | stat_test | pct,magnitude | \| J2 \| 总量主张 vs 分项之和偏差 >10% → UNRECONCILED \| PASS（5.3 万口径被抓） \| |
 | `docs/审计方法.md:14` | Markdown | stat_test | pct | \| J4 \| 同指标多来源冲突（差 >5%、时点 ≤3 月）→ CONFLICT \| PASS（合成对照被抓） \| |
+| `docs/审计方法.md:21` | Markdown | stat_test | magnitude | 「万星计划」= 千帆（远景 1.5 万）+ GW 国网（1.3 万）+ 鸿鹄-3（1 万） |
+| `docs/审计方法.md:22` | Markdown | stat_test | magnitude | = **3.8 万颗**（分项均挂来源与 as_of）。 |
 | `external/PREREGISTRATION.md:14` | Markdown | stat_test | pct | \| E-J1 \| 台账数字 vs 发射追踪原始数偏差 \| ≤2% 复核通过；>2% 更新台账（append-only） \| |
 
 
@@ -66,5 +79,5 @@
 
 ## 当前状态
 
-7 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+16 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
